@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>いい会議レポート（経営者）— 4つの会議タイプと「いい会議」解説</title>
+  <style>
+  /* ===== pdf-print/theme.css（単体アップロード対策：埋め込み） ===== */
+/* いい会議解説 — PDF印刷向け（水色 × 明るめ黄） */
+
+:root {
+  --color-primary: #2b9fc9;
+  --color-primary-light: #5bc0de;
+  --color-bg-water: #e8f5fb;
+  --color-accent-yellow: #f5d547;
+  --color-accent-yellow-soft: #fff9e6;
+  --color-text: #1a1a1a;
+  --color-text-muted: #3d4f5c;
+  --color-cover-text: #ffffff;
+  --font-stack: system-ui, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --radius: 6px;
+  --shadow-soft: 0 2px 8px rgba(43, 159, 201, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-stack);
+  color: var(--color-text);
+  line-height: 1.75;
+  background: #fafcfd;
+}
+
+/* ----- カバー相当ヘッダ ----- */
+.doc-cover {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  color: var(--color-cover-text);
+  padding: 2.25rem 2rem 2.5rem;
+  margin: 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.doc-cover__badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  padding: 0.35rem 0.75rem;
+  background: var(--color-accent-yellow);
+  color: var(--color-text);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.doc-cover__title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.doc-cover__subtitle {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+  font-weight: 400;
+}
+
+/* ----- メイン ----- */
+.doc-main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.75rem 3rem;
+}
+
+.doc-section,
+.meeting-type {
+  margin-bottom: 2rem;
+}
+
+.meeting-type {
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--color-bg-water);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--color-primary);
+  page-break-inside: avoid;
+}
+
+.doc-section {
+  page-break-inside: avoid;
+}
+
+.doc-main h2 {
+  margin: 0 0 1rem;
+  padding: 0.35rem 0 0.35rem 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  border-left: 4px solid var(--color-primary);
+  background: linear-gradient(90deg, var(--color-bg-water) 0%, transparent 100%);
+}
+
+.doc-main h3 {
+  margin: 1.25rem 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  padding-bottom: 0.25rem;
+  border-bottom: 3px solid var(--color-accent-yellow);
+  display: inline-block;
+  width: 100%;
+}
+
+.doc-main p {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.doc-main ul {
+  margin: 0 0 1rem;
+  padding-left: 1.35rem;
+}
+
+.doc-main li {
+  margin-bottom: 0.35rem;
+}
+
+.doc-main a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.doc-main a:hover {
+  color: #1a7a9e;
+}
+
+.doc-main code {
+  font-family: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  font-size: 0.88em;
+  background: var(--color-accent-yellow-soft);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  color: var(--color-text);
+}
+
+.doc-main strong {
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, rgba(245, 213, 71, 0.45) 60%);
+}
+
+/* いい会議セクションは少し強調 */
+.meeting-type--ideal {
+  border-left-color: var(--color-accent-yellow);
+  background: linear-gradient(180deg, var(--color-accent-yellow-soft) 0%, var(--color-bg-water) 100%);
+}
+
+/* ----- フッタ ----- */
+.doc-footer {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1.75rem 2.5rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid rgba(43, 159, 201, 0.25);
+  padding-top: 1rem;
+}
+
+.doc-footer p {
+  margin: 0;
+}
+
+/* ----- 印刷 ----- */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .doc-cover {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .meeting-type {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc-section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .doc-main h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .doc-main h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .doc-main {
+    padding-top: 1rem;
+  }
+
+  a {
+    color: var(--color-text) !important;
+    text-decoration: underline;
+  }
+}
+
+@page {
+  margin: 14mm 16mm;
+}
+  </style>
+  <style>
+    .nav-page { max-width: 52rem; margin: 0 auto; }
+    .nav-hero {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+      color: var(--color-cover-text);
+      padding: 2rem 1.75rem 2.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .nav-hero__badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.75rem;
+      background: var(--color-accent-yellow);
+      color: var(--color-text);
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .nav-hero h1 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.35; }
+    .nav-hero__lead {
+      margin: 0.65rem 0 0;
+      font-size: 0.92rem;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    .nav-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 1rem 1.75rem;
+      background: var(--color-bg-water);
+      border-bottom: 1px solid rgba(43, 159, 201, 0.2);
+    }
+    .nav-toolbar a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(43, 159, 201, 0.35);
+    }
+    .nav-toolbar a:hover { background: var(--color-accent-yellow-soft); }
+
+    .matrix-wrap {
+      margin: 1.5rem 0 2rem;
+      overflow-x: auto;
+    }
+    .type-matrix {
+      display: grid;
+      grid-template-columns: minmax(4.5rem, auto) 1fr 1fr;
+      grid-template-rows: auto 1fr 1fr;
+      gap: 0.5rem;
+      min-width: min(100%, 36rem);
+      margin: 0 auto;
+      align-items: stretch;
+    }
+    .type-matrix__corner { grid-column: 1; grid-row: 1; }
+    .type-matrix__colhead {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0.5rem;
+      background: rgba(43, 159, 201, 0.12);
+      border-radius: var(--radius);
+      color: var(--color-text-muted);
+    }
+    .type-matrix__colhead--l { grid-column: 2; grid-row: 1; }
+    .type-matrix__colhead--r { grid-column: 3; grid-row: 1; }
+    .type-matrix__rowhead {
+      font-size: 0.75rem;
+      font-weight: 700;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem;
+      background: rgba(245, 213, 71, 0.35);
+      border-radius: var(--radius);
+      color: var(--color-text);
+      letter-spacing: 0.12em;
+    }
+    .type-matrix__rowhead--t { grid-column: 1; grid-row: 2; }
+    .type-matrix__rowhead--b { grid-column: 1; grid-row: 3; }
+    .type-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem 0.85rem;
+      border-radius: var(--radius);
+      border: 2px solid rgba(43, 159, 201, 0.25);
+      background: #fff;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+      min-height: 5.5rem;
+    }
+    .type-cell:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .type-cell__name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 0.35rem;
+      color: var(--color-text);
+    }
+    .type-cell__tag {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .type-cell--power { grid-column: 3; grid-row: 2; border-left: 4px solid #c94a4a; }
+    .type-cell--piri { grid-column: 2; grid-row: 2; border-left: 4px solid #2b7a9e; }
+    .type-cell--ritual { grid-column: 2; grid-row: 3; border-left: 4px solid #5a7d5a; }
+    .type-cell--well { grid-column: 3; grid-row: 3; border-left: 4px solid #c9a227; }
+
+    .check-3 {
+      display: grid;
+      gap: 0.75rem;
+      margin: 1rem 0 0;
+    }
+    @media (min-width: 640px) {
+      .check-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .check-3 article {
+      background: var(--color-bg-water);
+      border-radius: var(--radius);
+      padding: 1rem 1rem 1.1rem;
+      border-top: 3px solid var(--color-accent-yellow);
+    }
+    .check-3 h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+    .check-3 p { margin: 0; font-size: 0.88rem; line-height: 1.65; color: var(--color-text-muted); }
+
+    .doc-main h2.nav-section-title {
+      margin-top: 2.25rem;
+    }
+    .doc-section#intro h2.nav-section-title {
+      margin-top: 0;
+    }
+
+    @media print {
+      .nav-toolbar { display: none; }
+      .type-cell { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-page">
+    <header class="nav-hero">
+      <span class="nav-hero__badge">経営者 · いい会議レポート</span>
+      <h1>4つの会議タイプと「いい会議」解説</h1>
+      <p class="nav-hero__lead">経営・意思決定の視点で、会議の状態と損失を整理する資料です。</p>
+    </header>
+
+    <nav class="nav-toolbar" aria-label="ページ内リンク">
+      <a href="#matrix">タイプ早見</a>
+      <a href="#intro">はじめに</a>
+      <a href="#how-to-use">この資料の使い方</a>
+      <a href="#type-power">パワハラ会議</a>
+      <a href="#type-piri">ピリピリ会議</a>
+      <a href="#type-ritual">儀式的会議</a>
+      <a href="#type-well">井戸端会議</a>
+      <a href="#ideal">いい会議</a>
+      <a href="#summary">まとめ</a>
+    </nav>
+
+    <main class="doc-main">
+      <section class="doc-section" id="matrix">
+        <h2 class="nav-section-title">4タイプ早見マップ</h2>
+        <p>縦が<strong>威圧〜親和</strong>、横が<strong>論理〜感情</strong>です。経営者向けでは、各タイプが続いたときの<strong>経営上の損失</strong>も本文で重ねて読めます。</p>
+        <div class="matrix-wrap">
+          <div class="type-matrix" role="navigation" aria-label="会議タイプ4分類">
+            <div class="type-matrix__corner" aria-hidden="true"></div>
+            <div class="type-matrix__colhead type-matrix__colhead--l">論理</div>
+            <div class="type-matrix__colhead type-matrix__colhead--r">感情</div>
+            <div class="type-matrix__rowhead type-matrix__rowhead--t">威圧</div>
+            <a class="type-cell type-cell--piri" href="#type-piri">
+              <p class="type-cell__name">ピリピリ会議</p>
+              <p class="type-cell__tag">正論・緊張 · 問題を見せない場になりやすい</p>
+            </a>
+            <a class="type-cell type-cell--power" href="#type-power">
+              <p class="type-cell__name">パワハラ会議</p>
+              <p class="type-cell__tag">強い人の感情がルール · 経営判断に必要な情報が入らない</p>
+            </a>
+            <div class="type-matrix__rowhead type-matrix__rowhead--b">親和</div>
+            <a class="type-cell type-cell--ritual" href="#type-ritual">
+              <p class="type-cell__name">儀式的会議</p>
+              <p class="type-cell__tag">整っているのに決まらない · 機会損失が静かに積み上がる</p>
+            </a>
+            <a class="type-cell type-cell--well" href="#type-well">
+              <p class="type-cell__name">井戸端会議</p>
+              <p class="type-cell__tag">話しやすいが決断がぼやける · 仲は良いのに進まない</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" id="intro">
+        <h2 class="nav-section-title">はじめに</h2>
+        <p>会議は、単なる情報共有の時間ではありません。<strong>会議は会社の縮図</strong>であり、組織の<strong>意思決定の質</strong>、<strong>実行力</strong>、<strong>文化</strong>が最も表れやすい場です。会議に違和感があるとき、そこにあるのは単なる進行の問題ではなく、経営そのものに影響する構造的な課題であることが少なくありません。</p>
+        <p>私たちが自社で実施したアンケート調査では、<code>上司や一部の人だけが話している</code> と感じる人が <code>70.5%</code>、<code>会議の目的やゴールが不明確</code> と感じる人が <code>61.4%</code>、<code>会議が長いのに結論が出ない</code> と答えた人が <code>68.2%</code> にのぼりました。外部調査でも、<a href="https://jobsoken.jp/info/20250714/">Job総研「2025年 職場会議の実態調査」</a> で <code>会議に不満がある人が68.7%</code>、対面会議の不満では <code>議論ではなく共有で終わる</code> が最多となっています。つまり、会議の不全は一部の会社だけの話ではなく、多くの組織に共通する経営課題です。</p>
+      </section>
+
+      <section class="doc-section" id="how-to-use">
+        <h2 class="nav-section-title">この資料の使い方</h2>
+        <p>この資料は、会議を「うまく回っているかどうか」で見るのではなく、<strong>会社として必要な意思決定ができているか</strong>という視点で見るためのものです。読み進める際は、「どのタイプが自社に一番近いか」を考えるだけでなく、「その状態が続いたとき、何が経営上の損失になるか」を重ねて見ていただくのがおすすめです。</p>
+        <p>特に見ていただきたいのは、次の3点です。</p>
+        <div class="check-3">
+          <article>
+            <h3>1つ目</h3>
+            <p><strong>必要な情報が会議に上がっているか</strong>。</p>
+          </article>
+          <article>
+            <h3>2つ目</h3>
+            <p><strong>会議の中で実際に決まっているか</strong>。</p>
+          </article>
+          <article>
+            <h3>3つ目</h3>
+            <p><strong>会議後に実行へつながっているか</strong>。</p>
+          </article>
+        </div>
+        <p>この3点が弱い会議は、見た目の整い方に関係なく、会社の成長速度を落とします。</p>
+        <p>この資料では、現場で起きやすい会議の状態を4つのタイプとして整理します。大切なのは、どのタイプが「悪い会社」かを決めることではありません。自社の会議が今どの状態に近いのかを見立て、そこから何を改善すべきかを見極めることです。</p>
+      </section>
+
+      <section class="meeting-type" id="type-power">
+        <h2>パワハラ会議（威圧 × 感情）</h2>
+        <h3>この会議で起きていること</h3>
+        <p>この会議は、強い立場の人の<strong>感情</strong>が、そのまま場のルールになっている状態です。会議室に入った瞬間に、誰の顔色を見ればいいか、どこまで言ってよいかが分かってしまう。発言はあるのに、本音は出てこない。表面的には「議論が熱い」と見えても、実際には<strong>逆らえない会議</strong>になっています。</p>
+        <h3>典型的な場面</h3>
+        <p>たとえば、新サービスの価格改定を検討する会議で、営業担当が「現場では値上げへの不安の声があります」と言いかけたとします。その瞬間に上司が「弱気なことを言うな」と遮る。すると、その後に続くはずだったカスタマーサポートの声や、現場の違和感や、顧客離脱の兆候は会議に乗ってきません。つまり、会議は開かれているのに、<strong>経営判断に必要な情報</strong>が入ってこないのです。</p>
+        <h3>このまま続くと</h3>
+        <p>この状態が危険なのは、単に雰囲気が悪いからではありません。顧客の声、現場の小さな異変、未整理な懸念といった、まだ形になっていない重要情報ほど消えていくからです。会議は本来、<strong>そこにいない人のために意思決定をする場</strong>です。しかしパワハラ会議では、その場にいる一番強い人の安心が優先されます。</p>
+        <p>この会議が続くと、現場は本当の問題を上げなくなります。若手は考えるより従うことを覚え、管理職は耳の痛い情報よりも通しやすい情報を選ぶようになります。結果として、<strong>経営判断の精度</strong>は落ち、顧客とのズレは大きくなり、不都合な真実ほど上がってこない会社になります。これは、空気の問題ではなく、経営のリスクです。</p>
+      </section>
+
+      <section class="meeting-type" id="type-piri">
+        <h2>ピリピリ会議（威圧 × 論理）</h2>
+        <h3>この会議で起きていること</h3>
+        <p>この会議は、感情的ではないのに、常に<strong>緊張</strong>がある会議です。資料は整っており、話もロジカルで、一見すると「レベルの高い会議」に見えるかもしれません。けれど、その場にいる人は分かっています。少しでも曖昧なことを言えば詰められる。未完成な意見を出せば準備不足と見なされる。そうした空気の中では、会議は賢く見えて、実は鈍くなっていきます。</p>
+        <h3>典型的な場面</h3>
+        <p>たとえば進捗会議で、担当者が「少し遅れています」と報告した場面を考えてみてください。管理職がすぐに、「なぜ予見できなかったのか」「事前に防げなかったのか」と正論を重ねる。内容はもっともです。しかし他の参加者は、そのやり取りを見て学習します。「小さな遅れはまだ言わないほうがいい」「仮説段階の相談はやめておこう」と。こうして会議は、問題を早く共有する場ではなく、<strong>問題を見せない場</strong>になっていきます。</p>
+        <h3>このまま続くと</h3>
+        <p>この会議の本質は、<strong>減点思考</strong>です。できていない点を見つける力が強すぎるあまり、人が前に進むための余白がなくなっています。未完成な意見は出にくくなり、相談は遅れ、リスクは大きくなってから共有される。結果として、会議では「なぜもっと早く言わなかったのか」が繰り返されます。</p>
+        <p>ここで失われるのは、優しさではなく、<strong>早期発見の力</strong>です。問題が小さいうちに共有されない組織は、対応が常に後手に回ります。この会議が続くと、報告は遅れ、相談は減り、失敗は表面化した時点で大きくなっています。表面上は厳密でも、実態としては<strong>意思決定コストが高い会社</strong>になっていくのです。</p>
+      </section>
+
+      <section class="meeting-type" id="type-ritual">
+        <h2>儀式的会議（親和 × 論理）</h2>
+        <h3>この会議で起きていること</h3>
+        <p>この会議は、最も問題が見えにくいタイプです。荒れていない。怒る人もいない。資料もある。進行もある。時間通りに始まり、だいたい時間通りに終わる。外から見ると、むしろ理想的に見えるかもしれません。しかし終わったあとに残るのは、達成感ではなく、<strong>「で、何が決まったのか」</strong>という空白です。</p>
+        <h3>典型的な場面</h3>
+        <p>たとえば定例会議で、各部署が順番に進捗を報告し、「特に問題ありません」「引き続き対応します」と会話が進む。誰も否定されず、感じも悪くありません。けれど重要な論点ほど、「また別途」「次回までに整理します」と先送りされていく。毎週会議は開かれているのに、毎週同じ景色が続く。参加者は出席して報告して終わる。それで仕事をした感覚だけが残ります。</p>
+        <h3>このまま続くと</h3>
+        <p>この会議の本質は、<strong>意思決定の不在</strong>です。報告や共有は、本来は決めるための材料です。ところが儀式的会議では、材料を並べること自体が目的化し、<strong>「何を決めるのか」</strong>が消えていきます。議事録は残るかもしれませんが、それは行動を生む記録ではなく、「会議をやった証拠」になりがちです。</p>
+        <p>この会議が痛いのは、派手な失敗がないまま、<strong>機会損失</strong>だけが積み上がることです。市場の変化への対応は遅れ、現場の課題は浮いたままになり、競争力は静かに削られていきます。この会議が続くと、組織全体に「どうせ決まらない」という期待の低さが広がります。つまり、時間を使っているのに前に進まない会社になってしまうのです。</p>
+      </section>
+
+      <section class="meeting-type" id="type-well">
+        <h2>井戸端会議（親和 × 感情）</h2>
+        <h3>この会議で起きていること</h3>
+        <p>この会議は、参加していて嫌な気持ちになりにくい会議です。話しやすく、笑いもあり、誰かが意見を言えば「いいですね」と反応が返る。雰囲気は柔らかく、関係性も悪くありません。一見すると、理想に近い会議に見えるかもしれません。けれど、<strong>話しやすいこと</strong>と<strong>決まること</strong>は別です。</p>
+        <h3>典型的な場面</h3>
+        <p>たとえば社内イベントの企画会議で、「交流を深めたい」「オンライン参加もできるようにしたい」とアイデアが出るたびに、場は盛り上がる。参加者の満足感も高い。ところが、予算、担当、期限、最終判断の段階になると、「それはまた今度」「もう少し意見を聞いてから」と締めきれない。結果として、次回もまた同じ話をしている。感じは良いのに、何も動かないのです。</p>
+        <h3>このまま続くと</h3>
+        <p>この会議の本質は、<strong>合意の曖昧さ</strong>です。誰も否定されないことは強みですが、その一方で、選び、絞り、決めるプロセスが弱くなります。すると「みんなで決めたようで、誰も決めていない」という状態が生まれます。優しさがあるからこそ、責任がぼやけやすいのです。</p>
+        <p>この会議は、「関係性が良いのに成果につながらない」状態を生みやすい会議です。このまま続くと、実行されない企画や持ち越し案件が積み上がり、組織は<strong>仲は良いのに進まない</strong>状態に入っていきます。雰囲気の良さだけでは、顧客にも現場にも価値は届きません。会議は、安心と同時に<strong>決断</strong>を持って初めて価値を持ちます。</p>
+      </section>
+
+      <section class="meeting-type meeting-type--ideal" id="ideal">
+        <h2>いい会議（理想状態）</h2>
+        <h3>いい会議の定義</h3>
+        <p>いい会議とは、短い会議でも、雰囲気の良い会議でも、発言が多い会議でもありません。いい会議とは、<strong>“そこにいない人のために意思決定が行われている会議”</strong>です。そこにいない人とは、<strong>顧客</strong>であり、<strong>現場</strong>であり、<strong>未来</strong>です。参加者の都合や、その場の安心のためではなく、会社として何を選ぶべきかが中心に置かれている会議です。</p>
+        <h3>こういう会議が理想</h3>
+        <p>たとえば、あるプロジェクトでサービス改善の方向性を決める会議。営業は顧客の声を持ち寄り、現場は運用上の負荷を伝え、企画は将来の展開を示し、管理職は優先順位を整える。そこで誰かの発言が絶対になるのではなく、<strong>問いかけ</strong>と<strong>補足</strong>によって視点がつながっていく。「それはなぜ起きているのか」「顧客視点ではどう見えるか」「現場で回る形にするには何が必要か」。こうして知恵がつながり、最後には<strong>「何を」「誰が」「いつまでに」</strong>が明確に決まる。議論しただけで終わらず、<strong>行動と成長</strong>につながる。これがいい会議です。</p>
+        <h3>変える視点</h3>
+        <p>会議の問題の根本原因は、<strong><code>仕組み・文化・意識</code></strong>の三層にあります。逆に言えば、いい会議もこの三層が整ったときに生まれます。目的が明確で、決め方が明確で、会議後のフォローがあること。否定より問いかけ、指摘より承認があり、多様な意見が歓迎されること。一人ひとりが、より良い判断をつくる<strong>当事者</strong>として参加していること。この3つが揃うと、会議は驚くほど変わります。</p>
+      </section>
+
+      <section class="doc-section" id="summary">
+        <h2 class="nav-section-title">まとめ</h2>
+        <p><strong>会議を変えることは、会社の意思決定の質を変えること</strong>です。会議の質は、そのまま会社の成長速度になります。だからこそ、会議改革は単なる業務改善ではなく、組織全体の土台を整えることでもあります。会議が終わったあとに「今日もいい会議だった」と言える組織は、その先の顧客や未来にも、きっと良い価値を届けられるはずです。</p>
+        <p>経営の現場では、戦略そのものよりも、<strong>戦略をどう決め、どう進めるか</strong>が差になる場面が少なくありません。会議が変わると、情報の上がり方が変わり、判断の速さが変わり、現場の動き方が変わります。逆に言えば、会議に手をつけないまま組織だけを変えようとしても、変化は定着しにくいということです。</p>
+        <p>だからこそ、会議は「日々ある業務」のひとつではなく、<strong>経営の土台</strong>として見直す価値があります。今の会議は、未来の会社を前に進める会議になっているか。その問いから始めるだけでも、見える景色は変わっていきます。</p>
+      </section>
+    </main>
+
+    <footer class="doc-footer">
+      <p>いい会議レポート（経営者） · 問い合わせ <a href="mailto:iikaigi@artrokuon.net">iikaigi@artrokuon.net</a> · <a href="https://art-est2025.com/">アート録音 公式サイト</a></p>
+    </footer>
+  </div>
+</body>
+</html>
